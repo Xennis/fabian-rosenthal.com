@@ -11,14 +11,6 @@ type Project = {
 
 const projects: Array<Project> = [
   {
-    name: "Fitminder",
-    links: [{ label: "Android", href: "https://play.google.com/store/apps/details?id=org.xennis.apps.fitminder" }],
-    tags: ["Android", "Flutter", "Firebase", "HealthConnect", "GCP"],
-    shortDescription:
-      "Verwandle dein Training in Motivation! Setze dir Ziele, lass deine Aktivitäten automatisch über Health Connect synchronisieren und freue dich über eine selbstgewählte Belohnung, wenn du sie erreichst.",
-    status: "active",
-  },
-  {
     name: "Cookli",
     links: [{ href: "https://cookli.app" }],
     tags: ["Next.js", "PWA", "GCP"],
