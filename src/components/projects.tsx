@@ -28,11 +28,8 @@ const projects: Array<Project> = [
   },
   {
     name: "Green Walking: Walk & Hike Map",
-    links: [
-      { label: "Android", href: "https://play.google.com/store/apps/details?id=org.xennis.apps.green_walking" },
-      { label: "iOS", href: "https://apps.apple.com/de/app/green-walking/id6759345196" },
-    ],
-    tags: ["Android", "iOS", "Flutter"],
+    links: [{ label: "Android", href: "https://play.google.com/store/apps/details?id=org.xennis.apps.green_walking" }],
+    tags: ["Android", "Flutter"],
     shortDescription: "Die Karte zeigt verschiedenste Wege zum Spazieren und Wandern.",
     status: "active",
   },
