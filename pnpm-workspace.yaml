@@ -1,0 +1,18 @@
+# Single source for versions that are also forced onto transitive dependencies.
+catalog:
+  postcss: ^8.5.34
+  sharp: ^0.35.6
+
+overrides:
+  postcss: "catalog:"
+  sharp: "catalog:"
+  nanoid: ^3.3.18
+
+# eslint-plugin-jsx-a11y@6.10.2 declares its eslint peer dependency only up to
+# ^9, but works fine with eslint 10. Remove this once a release supports it.
+peerDependencyRules:
+  allowedVersions:
+    "eslint-plugin-jsx-a11y>eslint": "10"
+
+allowBuilds:
+  unrs-resolver: false
