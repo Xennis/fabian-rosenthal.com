@@ -15,7 +15,9 @@ export const legalPage = "/impressum"
 export const newsletterPage = "/newsletter"
 export const apiDisableDraft = "/api/cms/disable-draft"
 
-export const pageTitle = "Fabian Rosenthal"
+export const fullName = "Fabian Rosenthal"
+export const pageTitle = fullName
+export const homeTitle = `${pageTitle} – Softwareentwickler`
 export const pageDescription =
   "Softwareentwickler, Indie Hacker & Creator. Ich entwickle große Anwendungen & Micro SaaS. Hier teile ich mein Wissen über die Entwicklung von Softwareprodukten."
 

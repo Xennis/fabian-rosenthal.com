@@ -1,17 +1,10 @@
 import NextImage from "next/image"
-import { type Person, type WithContext } from "schema-dts"
 
 import { SocialLink } from "@/components/social-links"
 import { Dot } from "@/components/dot"
-import { profileLargeImage } from "@/content/config"
+import { fullName, profileLargeImage } from "@/content/config"
 
-export function AuthorHeader({
-  socialLinks,
-  jsonLd,
-}: {
-  socialLinks: Array<{ label: string; href: string; imageSrc: any }>
-  jsonLd?: WithContext<Person>
-}) {
+export function AuthorHeader({ socialLinks }: { socialLinks: Array<{ label: string; href: string; imageSrc: any }> }) {
   return (
     <section>
       <div className="md:flex md:items-center md:justify-center md:space-x-16">
@@ -38,12 +31,11 @@ export function AuthorHeader({
           height={350}
           width={350}
           src={profileLargeImage}
-          alt="Profilbild von Fabian"
+          alt={`Profilbild von ${fullName}`}
           unoptimized
           priority
         />
       </div>
-      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
     </section>
   )
 }

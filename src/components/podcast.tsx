@@ -8,6 +8,7 @@ import { SocialLink } from "@/components/social-links"
 import { podcastFeedUrl, podcastName } from "@/content/config"
 import { host } from "@/lib/next"
 import { getCollections } from "@/content/collections"
+import { authorJsonLd } from "@/content/structured-data"
 
 const podcast = {
   name: podcastName,
@@ -28,7 +29,7 @@ const jsonLd: WithContext<PodcastSeries> = {
   image: podcast.originalImageUrl,
   url: `https://${host}`,
   inLanguage: "de",
-  author: { "@type": "Person", name: "Fabian Rosenthal" },
+  author: authorJsonLd,
   webFeed: podcast.feedUrl,
   sameAs: podcast.platforms.map((p) => p.href),
 }

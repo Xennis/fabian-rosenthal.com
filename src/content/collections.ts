@@ -3,6 +3,7 @@ import "server-only"
 import youtubeIcon from "@/content/images/social/youtube.svg"
 import githubIcon from "@/content/images/social/github.svg"
 import instagramIcon from "@/content/images/social/instagram.svg"
+import linkedinIcon from "@/content/images/social/linkedin.svg"
 import spotifyIcon from "@/content/images/podcast/spotify.svg"
 import applePodcastsIcon from "@/content/images/podcast/apple-podcasts.svg"
 import podcastdeIcon from "@/content/images/podcast/podcastde.png"
@@ -46,11 +47,11 @@ const podcastdeLink = {
 //   href: "https://www.threads.net/ahoyfabian",
 //   imageSrc: threadsIcon,
 // },
-// {
-//   label: "LinkedIn",
-//   href: "https://www.linkedin.com/in/fabian-rosenthal",
-//   imageSrc: linkedinIcon,
-// },
+const linkedinLink = {
+  label: "LinkedIn",
+  href: "https://www.linkedin.com/in/fabian-rosenthal",
+  imageSrc: linkedinIcon,
+}
 
 const collections = {
   footer: {
@@ -83,9 +84,9 @@ const collections = {
       text: "Aktuelle Mission: Apps für mich selbst entwickeln, um gesünder zu leben und fitter zu werden",
     },
   ],
-  homeSocialLinks: [spotifyLink, applePodcastsLink, youtubeLink],
-  footerSocialLinks: [spotifyLink, applePodcastsLink, youtubeLink, instagramLink, githubLink],
-  authorSameAsLinks: [youtubeLink, instagramLink, githubLink],
+  homeSocialLinks: [instagramLink, spotifyLink, applePodcastsLink, youtubeLink],
+  footerSocialLinks: [spotifyLink, applePodcastsLink, youtubeLink, instagramLink, githubLink, linkedinLink],
+  authorSameAsLinks: [youtubeLink, instagramLink, githubLink, linkedinLink],
   podcastPlatforms: [
     spotifyLink,
     applePodcastsLink,

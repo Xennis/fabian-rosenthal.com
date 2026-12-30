@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
+import { type Graph } from "schema-dts"
 
-import { homePage, profileLargeImage } from "@/content/config"
+import { fullName, homePage, locale, pageTitle, profileLargeImage } from "@/content/config"
 import { getCollections } from "@/content/collections"
 import { AuthorHeader } from "@/components/author-header"
-import { host } from "@/lib/next"
+import { authorJsonLd, personId, siteUrl } from "@/content/structured-data"
 import { Projects } from "@/components/projects"
 import { Podcast } from "@/components/podcast"
 import { Headline2 } from "@/components/layout/headline"
@@ -17,20 +18,38 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const collections = getCollections()
+  const jsonLd: Graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: pageTitle,
+        inLanguage: locale,
+        publisher: { "@id": personId },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${siteUrl}/#profilepage`,
+        url: siteUrl,
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        mainEntity: {
+          ...authorJsonLd,
+          alternateName: "Xennis",
+          description: `${fullName} ist Softwareentwickler, Indie Hacker und Creator.`,
+          image: `${siteUrl}${profileLargeImage}`,
+          jobTitle: "Softwareentwickler",
+          worksFor: { "@type": "Organization", name: "cc.systems", url: "https://cc.systems/en/" },
+          sameAs: collections.authorSameAsLinks.map((l) => l.href),
+        },
+      },
+    ],
+  }
+
   return (
     <>
-      <AuthorHeader
-        socialLinks={collections.homeSocialLinks}
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Fabian Rosenthal",
-          image: `https://${host}${profileLargeImage}`,
-          jobTitle: "Softwareentwickler",
-          url: `https://${host}`,
-          sameAs: collections.authorSameAsLinks.map((l) => l.href),
-        }}
-      />
+      <AuthorHeader socialLinks={collections.homeSocialLinks} />
       <div className="mx-auto max-w-(--breakpoint-md) pt-14 sm:pt-16">
         <Headline2>Kurzbiografie</Headline2>
         <div className="flex flex-col py-2">
@@ -56,6 +75,7 @@ export default function HomePage() {
         <Podcast />
         <Projects />
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   )
 }
