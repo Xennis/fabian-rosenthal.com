@@ -18,6 +18,7 @@ import { formatDate } from "@/lib/date"
 import { type BlogPost } from "@/lib/cms/blog-posts"
 import { fetchPageContent } from "@/lib/cms/fetch"
 import { host } from "@/lib/next"
+import { authorJsonLd } from "@/content/structured-data"
 
 export async function generateStaticParams() {
   return (await getCachedBlogPosts()).map((p) => ({ slug: p.slug }))
@@ -91,10 +92,7 @@ export default async function BlogSlugPage(props: { params: Promise<{ slug: stri
     image: post.ogImage !== null ? post.ogImage : undefined,
     datePublished: new Date(post.publishDate).toISOString(),
     dateModified: new Date(post.lastEdited).toISOString(),
-    author: {
-      "@type": "Person",
-      name: "Fabian Rosenthal",
-    },
+    author: authorJsonLd,
   }
   const breadcrumbJsonLd: WithContext<BreadcrumbList> = {
     "@context": "https://schema.org",

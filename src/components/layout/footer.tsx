@@ -3,6 +3,7 @@ import { ComponentProps } from "react"
 
 import { SocialLink } from "@/components/social-links"
 import { classNames } from "@/lib/tw"
+import { fullName } from "@/content/config"
 
 export function Footer({
   socialLinks,
@@ -23,7 +24,9 @@ export function Footer({
             ))}
           </ul>
           <div className="text-onbackground-700 pt-4 text-start md:pt-0 md:text-end">
-            <span className="text-sm">© {new Date().getFullYear()} Fabian Rosenthal</span>
+            <span className="text-sm">
+              © {new Date().getFullYear()} {fullName}
+            </span>
             <br />
             <span className="text-xs">
               {navLinks.map((l, index) => (

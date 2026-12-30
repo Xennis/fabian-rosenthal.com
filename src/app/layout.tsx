@@ -1,6 +1,15 @@
 import { type Metadata, type Viewport } from "next"
 import "./globals.css"
-import { brandColor, homePage, locale, pageDescription, pageTitle, podcastFeedUrl, podcastName } from "@/content/config"
+import {
+  brandColor,
+  homePage,
+  homeTitle,
+  locale,
+  pageDescription,
+  pageTitle,
+  podcastFeedUrl,
+  podcastName,
+} from "@/content/config"
 import { host } from "@/lib/next"
 import { getCollections } from "@/content/collections"
 import { classNames } from "@/lib/tw"
@@ -24,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     description: pageDescription,
     title: {
-      default: pageTitle,
+      default: homeTitle,
       template: `%s - ${pageTitle}`,
     },
     type: "website",
@@ -36,7 +45,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   title: {
-    default: pageTitle,
+    default: homeTitle,
     template: `%s - ${pageTitle}`,
   },
 }

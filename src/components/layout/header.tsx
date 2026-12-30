@@ -1,7 +1,7 @@
 import NextLink from "next/link"
 import NextImage from "next/image"
 import authorImage from "@/content/images/author-512x512.png"
-import { pageTitle } from "@/content/config"
+import { fullName } from "@/content/config"
 import { SocialLink } from "@/components/social-links"
 import { instagramLink } from "@/content/collections"
 
@@ -12,13 +12,13 @@ function Logo({ homeHref }: { homeHref: string }) {
         <NextImage
           className="rounded-sm"
           src={authorImage}
-          alt="Profilbild von Fabian"
+          alt={`Profilbild von ${fullName}`}
           width={75}
           height={75}
           quality={100}
         />
         <div className="ps-3">
-          <span className="group-hover:text-primary-500 text-xl font-semibold tracking-tight">{pageTitle}</span>
+          <span className="group-hover:text-primary-500 text-xl font-semibold tracking-tight">{fullName}</span>
           <br />
           <span>Softwareentwickler</span>
         </div>
