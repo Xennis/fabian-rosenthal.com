@@ -1,6 +1,6 @@
 # Single source for versions that are also forced onto transitive dependencies.
 catalog:
-  postcss: ^8.5.34
+  postcss: ^8.5.35
   sharp: ^0.35.6
 
 overrides:
