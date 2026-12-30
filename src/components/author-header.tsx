@@ -15,7 +15,7 @@ export function AuthorHeader({ socialLinks }: { socialLinks: Array<{ label: stri
           </h1>
           <div>
             Ich <span aria-hidden={true}>🖤</span>
-            <span className="sr-only">liebe</span> Softwareentwicklung & Sport.
+            <span className="sr-only">liebe</span> Software & Technik.
           </div>
           <ul aria-label="Links zu Social-Media-Profilen" className="flex justify-center space-x-4 pt-8">
             {socialLinks.map((l, index) => (
