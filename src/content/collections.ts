@@ -77,11 +77,11 @@ const collections = {
     navLinks: [{ label: "Blog", href: blogPage }],
   },
   shortBio: [
-    { emoji: "👨‍💻", text: "Softwareentwickler von Beruf" },
-    { emoji: "🏃", text: "Sportler aus Leidenschaft" },
+    { emoji: "👨‍💻", text: "Softwareentwickler aus Hamburg" },
+    { emoji: "🏗️", text: "Beruflich baue ich große Anwendungen, privat kleine, hilfreiche Apps" },
     {
       emoji: "🎯",
-      text: "Aktuelle Mission: Apps für mich selbst entwickeln, um gesünder zu leben und fitter zu werden",
+      text: "Themen, die mich interessieren: Technik, KI & digitale Souveränität",
     },
   ],
   homeSocialLinks: [instagramLink, spotifyLink, applePodcastsLink, youtubeLink],
